@@ -17,7 +17,7 @@ Every milestone should be developed on a dedicated branch, committed atomically 
 
 *Goal: Bootstrap a strict TypeScript codebase with safe CLI routing, config validation, sanitization utilities, and cross-platform CI.*
 
-- [ ] **PR 1.1 — Project scaffold & quality gates:** Initialize `package.json` (`engines: >=20`), `tsconfig.json` (`strict: true`), linter/formatter, test runner, and a `<= 300`-line file check script.
+- [x] **PR 1.1 — Project scaffold & quality gates:** Initialize `package.json` (`engines: >=20`), `tsconfig.json` (`strict: true`), linter/formatter, test runner, and a `<= 300`-line file check script.
 - [ ] **PR 1.2 — Cross-platform CI:** Add GitHub Actions workflow testing Windows, macOS, and Linux on Node.js 20 & 22 LTS.
 - [ ] **PR 1.3 — Core domain types & errors:** Implement framework-free models in `src/domain/models/` (`AnalysisResult`, `Finding`, `Evidence`, `ChangeSet`, `Scope`) and typed exit-code error classes (`0, 1, 2, 3, 4, 5, 130`).
 - [ ] **PR 1.4 — Security & sanitization primitives:** Implement ANSI/control-char stripping, Markdown escaping, secret pattern redaction, and prototype-pollution-safe JSON parsing.

@@ -1,0 +1,41 @@
+{
+  "name": "devtrace",
+  "version": "0.1.0",
+  "description": "Local-first CLI to inspect Git changes, trace static JS/TS module impact, and generate deterministic Markdown/JSON review reports.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ardenpratamamaskuri404/DevTrace.git"
+  },
+  "homepage": "https://github.com/ardenpratamamaskuri404/DevTrace#readme",
+  "bugs": {
+    "url": "https://github.com/ardenpratamamaskuri404/DevTrace/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "devtrace": "./dist/cli/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "lint": "eslint src tests scripts",
+    "check:lines": "node scripts/check-line-limit.mjs",
+    "test": "tsc -p tsconfig.test.json && node scripts/run-tests.mjs",
+    "check": "npm run typecheck && npm run lint && npm run check:lines && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@types/node": "^22.15.3",
+    "eslint": "^9.39.2",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.31.1"
+  }
+}
