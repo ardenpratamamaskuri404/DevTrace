@@ -40,6 +40,7 @@ Every code or documentation change should go through a clean, traceable process 
 4. Run formatting, linting, type checks, and tests locally before opening a Pull Request.
 5. Update relevant documentation when behavior, CLI options, or schemas change.
 6. Open a Pull Request targeting `main` using `.github/PULL_REQUEST_TEMPLATE.md` with context, rationale, security considerations, and test evidence.
+7. Once the Pull Request is merged into `main`, sync your local `main` branch and delete the merged feature branch (both locally and on remote) before starting the next task.
 
 ## Code and security expectations
 

@@ -35,3 +35,4 @@ All work in `DevTrace` (`https://github.com/ardenpratamamaskuri404/DevTrace`) mu
 - Work on focused branches from `main` (`feat/...`, `fix/...`, `docs/...`, `test/...`, `chore/...`) aligned with [docs/product/ROADMAP.md](docs/product/ROADMAP.md).
 - Commit per logical change or file unit with clear conventional commit messages (e.g., `feat(cli): ...`, `fix(git): ...`, `docs(security): ...`) so progress is traceable.
 - Open a Pull Request for each milestone/task using [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md) after type-checks, lint, security/safety tests, and `<= 300`-line checks pass.
+- **Branch cleanup after PR merge:** Once a Pull Request is merged into `main`, switch back to `main`, pull updates, and delete the finished feature branch both locally and on `origin` before starting the next feature branch.
