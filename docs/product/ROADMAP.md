@@ -22,7 +22,7 @@ Every milestone should be developed on a dedicated branch, committed atomically 
 - [ ] **PR 1.3 — Core domain types & errors:** Implement framework-free models in `src/domain/models/` (`AnalysisResult`, `Finding`, `Evidence`, `ChangeSet`, `Scope`) and typed exit-code error classes (`0, 1, 2, 3, 4, 5, 130`).
 - [ ] **PR 1.4 — Security & sanitization primitives:** Implement ANSI/control-char stripping, Markdown escaping, secret pattern redaction, and prototype-pollution-safe JSON parsing.
 - [ ] **PR 1.5 — Configuration loader & validator:** Implement `devtrace.config.json` / `--config` loading with strict schema validation, precedence rules, and non-bypassable hard security ceilings.
-- [ ] **PR 1.6 — CLI router & output scaffolding:** Implement command parser (`analyze`, `compare`, `report`), `--help`, `--version`, `--no-color`, `--json`, `--quiet`, `--verbose`, and safe terminal logging.
+- [ ] **PR 1.6 — CLI router & branded terminal output:** Implement command parser (`analyze`, `compare`, `report`), `--help`, `--version`, `--no-color`, `--json`, `--quiet`, `--verbose`, logo-matched terminal banner & blue-to-violet color theme, and safe terminal logging.
 
 *Phase 1 exit criteria:* `devtrace --help` and `--version` run across all three OSes; invalid configs/flags return exit code `2`; unit tests cover config ceilings and sanitizers.
 

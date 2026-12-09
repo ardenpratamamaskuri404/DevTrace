@@ -152,3 +152,23 @@ Optional JSON file at project root (`devtrace.config.json`) or passed explicitly
 - Write output files atomically (temporary file in destination directory + rename, or `O_EXCL` create when `--force` is unset).
 - Sanitize ANSI escape sequences from untrusted repository strings in terminal output, and escape unsafe Markdown/HTML constructs in Markdown reports.
 - Never emit environment variable values or unredacted secret patterns.
+
+## 8. Terminal branding & color theme
+
+Human-facing terminal output (`--format terminal`, `--help`) should reflect the visual identity of [DevTrace-logo.png](../../assets/DevTrace-logo.png):
+
+- **Terminal Logo & Banner:**
+  - Compact header featuring the `<>` trace mark and speed-streak motif (`===D` / `<>`), the `DevTrace` wordmark, and the tagline `"Understand Changes. Predict Impact."` (rendered on `--help` and interactive terminal summaries).
+  - Uses clean ASCII/Unicode box/glyph fallbacks so it renders reliably in Windows Terminal, PowerShell, macOS Terminal, and Linux shells.
+- **Brand Color Palette (Truecolor with ANSI 256 / 16-color fallback):**
+  - `Dev` wordmark & primary headings: Bright White / terminal default foreground.
+  - `Trace` accent & trace gradient: Electric Blue (`#2D8CFF` / `#38BDF8`) → Indigo (`#5E60CE`) → Violet (`#8B5CF6`).
+  - Dividers, metadata, & tagline: Muted Slate (`#94A3B8`).
+  - Severity badges (always paired with explicit text labels for color-blind accessibility):
+    - `HIGH`: Coral Red (`#F43F5E`)
+    - `MEDIUM`: Amber (`#F59E0B`)
+    - `LOW`: Sky Cyan (`#38BDF8`)
+    - `INFO`: Violet / Slate (`#8B5CF6`)
+- **Strict suppression rules:**
+  - Respect `--no-color`, the standard `NO_COLOR` environment variable, and non-TTY output automatically (plain text with no ANSI codes).
+  - Never print decorative banners or ANSI codes when `--json`, `--format json`, `--format markdown`, or `--quiet` is active.
