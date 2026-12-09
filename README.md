@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/DevTrace-logo.png" alt="DevTrace — Understand Changes. Predict Impact." width="520" />
+</p>
+
 # DevTrace
 
 **Understand Changes. Predict Impact.**
