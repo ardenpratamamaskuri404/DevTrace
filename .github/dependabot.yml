@@ -6,6 +6,10 @@ updates:
       interval: "weekly"
       day: "monday"
     open-pull-requests-limit: 5
+    ignore:
+      # typescript-eslint v8 peerDependencies require typescript < 6.1.0
+      - dependency-name: "typescript"
+        versions: [">= 6.1.0"]
     groups:
       dev-dependencies:
         dependency-type: "development"
