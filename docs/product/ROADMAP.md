@@ -20,7 +20,7 @@ Every milestone should be developed on a dedicated branch, committed atomically 
 - [x] **PR 1.1 — Project scaffold & quality gates:** Initialize `package.json` (`engines: >=20`), `tsconfig.json` (`strict: true`), linter/formatter, test runner, and a `<= 300`-line file check script.
 - [x] **PR 1.2 — Cross-platform CI:** Add GitHub Actions workflow testing Windows, macOS, and Linux on Node.js 20 & 22 LTS.
 - [x] **PR 1.3 — Core domain types & errors:** Implement framework-free models in `src/domain/models/` (`AnalysisResult`, `Finding`, `Evidence`, `ChangeSet`, `Scope`) and typed exit-code error classes (`0, 1, 2, 3, 4, 5, 130`).
-- [ ] **PR 1.4 — Security & sanitization primitives:** Implement ANSI/control-char stripping, Markdown escaping, secret pattern redaction, and prototype-pollution-safe JSON parsing.
+- [x] **PR 1.4 — Security & sanitization primitives:** Implement ANSI/control-char stripping, Markdown escaping, secret pattern redaction, and prototype-pollution-safe JSON parsing.
 - [ ] **PR 1.5 — Configuration loader & validator:** Implement `devtrace.config.json` / `--config` loading with strict schema validation, precedence rules, and non-bypassable hard security ceilings.
 - [ ] **PR 1.6 — CLI router & branded terminal output:** Implement command parser (`analyze`, `compare`, `report`), `--help`, `--version`, `--no-color`, `--json`, `--quiet`, `--verbose`, logo-matched terminal banner & blue-to-violet color theme, and safe terminal logging.
 
