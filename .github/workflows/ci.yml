@@ -23,6 +23,10 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         node: ["20", "22"]
+        exclude:
+          # Run Node 20 check inside the single macOS runner to avoid dual-VM queue timeouts
+          - os: macos-latest
+            node: "20"
 
     steps:
       - name: Checkout repository
@@ -45,6 +49,17 @@ jobs:
 
       - name: Audit npm dependencies
         run: npm audit --audit-level=high
+
+      - name: Setup Node.js 20 on macOS
+        if: matrix.os == 'macos-latest'
+        uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Run checks on Node.js 20 (macOS)
+        if: matrix.os == 'macos-latest'
+        run: npm run check
 
   dependency-review:
     name: Dependency Review
