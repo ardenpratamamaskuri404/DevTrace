@@ -11,7 +11,7 @@ Every milestone should be developed on a dedicated branch, committed atomically 
 - [x] Establish GitHub repository (`ardenpratamamaskuri404/DevTrace`).
 - [x] Add MIT `LICENSE`, community files, issue templates, PR template, and `AGENTS.md` engineering rules.
 - [x] Harden security, privacy, pipeline, and testing specifications.
-- [ ] Confirm npm package name availability before initial public release.
+- [x] Confirm npm package name availability before initial public release.
 
 ## Phase 1 — CLI, configuration & CI foundation
 
@@ -57,7 +57,7 @@ Every milestone should be developed on a dedicated branch, committed atomically 
 
 - [x] **PR 4.1 — Fixture corpus & examples:** Add realistic JS/TS monorepo/package example fixtures and usage walkthroughs.
 - [x] **PR 4.2 — Supported syntax & limitations matrix:** Publish exact supported/unsupported JS/TS import/export syntax matrix.
-- [ ] **PR 4.3 — Precision tuning & `v1.0.0` release gate:** Address false positives/negatives, run dependency/license/package dry-run security checks, verify all cross-platform CI gates, and publish `v1.0.0` stable.
+- [x] **PR 4.3 — Precision tuning & `v1.0.0` release gate:** Address false positives/negatives, run dependency/license/package dry-run security checks, verify all cross-platform CI gates, and publish `v1.0.0` stable.
 
 ## Phase 5 — Extensibility (`v1.1.0+`, Post-v1)
 
