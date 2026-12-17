@@ -55,7 +55,7 @@ Every milestone should be developed on a dedicated branch, committed atomically 
 
 *Goal: Harden real-world ergonomics, validate precision, and ship the first stable `v1.0.0` release.*
 
-- [ ] **PR 4.1 — Fixture corpus & examples:** Add realistic JS/TS monorepo/package example fixtures and usage walkthroughs.
+- [x] **PR 4.1 — Fixture corpus & examples:** Add realistic JS/TS monorepo/package example fixtures and usage walkthroughs.
 - [ ] **PR 4.2 — Supported syntax & limitations matrix:** Publish exact supported/unsupported JS/TS import/export syntax matrix.
 - [ ] **PR 4.3 — Precision tuning & `v1.0.0` release gate:** Address false positives/negatives, run dependency/license/package dry-run security checks, verify all cross-platform CI gates, and publish `v1.0.0` stable.
 
