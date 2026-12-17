@@ -1,0 +1,51 @@
+name: Release & Publish Package
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  publish:
+    name: Verify, Publish GitHub Package & Attach Tarball
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout tag
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22 for GitHub Packages
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@ardenpratamamaskuri404"
+          cache: "npm"
+
+      - name: Install dependencies (ignore lifecycle scripts)
+        run: npm ci --ignore-scripts
+
+      - name: Build and verify quality gates
+        run: npm run build && npm run check
+
+      - name: Create release tarball
+        run: npm pack
+
+      - name: Publish package to GitHub Packages
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload tarball to GitHub Release (if release exists)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TARBALL=$(ls -1 *.tgz | head -n 1)
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" "${TARBALL}" --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" "${TARBALL}" --title "DevTrace ${GITHUB_REF_NAME}" --generate-notes
+          fi
