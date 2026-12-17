@@ -1,9 +1,7 @@
 import path from "node:path";
-import { analyzeProject, compareChanges } from "../../application/index.js";
 import {
   EXIT_CODES,
   isDevTraceError,
-  meetsSeverityThreshold,
   resolveExitCode,
   type ExitCode
 } from "../../domain/index.js";
@@ -12,17 +10,15 @@ import {
   type CliConfigOverrides,
   type DevTraceConfig
 } from "../../shared/config/index.js";
-import { serializeAnalysisResultJson } from "../../infrastructure/reporters/index.js";
 import { createSafeLogger, type SafeLogger } from "../../shared/logging/index.js";
 import { redactSecrets, sanitizeTerminalText } from "../../shared/security/index.js";
-import { renderBrandBanner } from "../formatters/banner.js";
-import { renderTerminalAnalysis } from "../formatters/terminal-report.js";
 import {
   BRAND_PALETTE,
   detectColorLevel,
   styleRgb,
   type ColorLevel
 } from "../formatters/theme.js";
+import { createBuiltinCommandHandlers } from "./handlers.js";
 import { renderHelpScreen } from "./help.js";
 import {
   parseCliArgs,
@@ -38,6 +34,7 @@ export interface CliRuntimeIo {
   readonly writeStderr: (chunk: string) => void;
   readonly isTty?: boolean;
   readonly env?: Readonly<Record<string, string | undefined>>;
+  readonly signal?: AbortSignal;
 }
 
 export interface CommandExecutionContext {
@@ -46,6 +43,7 @@ export interface CommandExecutionContext {
   readonly colorLevel: ColorLevel;
   readonly logger: SafeLogger;
   readonly io: CliRuntimeIo;
+  readonly signal?: AbortSignal;
 }
 
 export type CommandHandler = (context: CommandExecutionContext) => Promise<ExitCode>;
@@ -70,105 +68,6 @@ function buildCliOverrides(args: ParsedCommandArgs): CliConfigOverrides {
       : {}),
     ...(args.maxDepth !== undefined ? { relationshipDepth: args.maxDepth } : {}),
     ...(args.format !== undefined ? { format: args.format } : {})
-  };
-}
-
-function shouldSuppressBanner(args: ParsedCommandArgs, config: DevTraceConfig): boolean {
-  const effectiveFormat = args.format ?? config.report.format;
-  return (
-    args.global.quiet ||
-    args.global.json ||
-    effectiveFormat === "json" ||
-    effectiveFormat === "markdown"
-  );
-}
-
-function emitAnalysisAndResolveExit(
-  result: Awaited<ReturnType<typeof analyzeProject>>,
-  context: CommandExecutionContext
-): ExitCode {
-  const effectiveFormat = context.args.format ?? context.config.report.format;
-  if (effectiveFormat === "json") {
-    context.io.writeStdout(serializeAnalysisResultJson(result));
-  } else {
-    context.io.writeStdout(
-      `${renderTerminalAnalysis(result, {
-        colorLevel: context.colorLevel,
-        quiet: context.args.global.quiet
-      })}\n`
-    );
-  }
-
-  if (
-    context.args.failOn !== undefined &&
-    result.findings.some((f) => meetsSeverityThreshold(f.severity, context.args.failOn ?? "high"))
-  ) {
-    return EXIT_CODES.THRESHOLD_MET;
-  }
-
-  return EXIT_CODES.SUCCESS;
-}
-
-async function runAnalyzeCommand(context: CommandExecutionContext): Promise<ExitCode> {
-  const result = await analyzeProject({
-    targetPath: context.args.targetPath,
-    config: context.config,
-    toolName: DEVTRACE_TOOL_NAME,
-    toolVersion: DEVTRACE_VERSION,
-    mode: "working-tree",
-    ...(context.args.base !== undefined ? { baseRef: context.args.base } : {})
-  });
-
-  return emitAnalysisAndResolveExit(result, context);
-}
-
-async function runCompareCommand(context: CommandExecutionContext): Promise<ExitCode> {
-  const result = await compareChanges({
-    targetPath: context.args.targetPath,
-    config: context.config,
-    toolName: DEVTRACE_TOOL_NAME,
-    toolVersion: DEVTRACE_VERSION,
-    ...(context.args.base !== undefined ? { baseRef: context.args.base } : {}),
-    ...(context.args.target !== undefined ? { targetRef: context.args.target } : {}),
-    workingTree: context.args.workingTree,
-    staged: context.args.staged
-  });
-
-  return emitAnalysisAndResolveExit(result, context);
-}
-
-function createDefaultHandler(command: CliCommandName): CommandHandler {
-  if (command === "analyze") {
-    return runAnalyzeCommand;
-  }
-  if (command === "compare") {
-    return runCompareCommand;
-  }
-  return createPlaceholderHandler(command);
-}
-function createPlaceholderHandler(command: CliCommandName): CommandHandler {
-  return (context: CommandExecutionContext): Promise<ExitCode> => {
-    const effectiveFormat = context.args.format ?? context.config.report.format;
-
-    if (effectiveFormat === "json") {
-      const payload = {
-        status: "not-implemented",
-        command,
-        tool: { name: DEVTRACE_TOOL_NAME, version: DEVTRACE_VERSION },
-        targetPath: sanitizeTerminalText(context.args.targetPath)
-      };
-      context.io.writeStdout(`${JSON.stringify(payload, null, 2)}\n`);
-      return Promise.resolve(EXIT_CODES.SUCCESS);
-    }
-
-    if (!shouldSuppressBanner(context.args, context.config)) {
-      context.io.writeStdout(`${renderBrandBanner(DEVTRACE_VERSION, context.colorLevel)}\n\n`);
-    }
-
-    context.io.writeStdout(
-      `Command "${command}" parsed and configured successfully. Pipeline lands in Phase 2.\n`
-    );
-    return Promise.resolve(EXIT_CODES.SUCCESS);
   };
 }
 
@@ -229,13 +128,15 @@ export async function runCli(
       logger.debug(`Loaded configuration from: ${loaded.loadedFiles.join(", ")}`);
     }
 
-    const handler = handlers[args.command] ?? createDefaultHandler(args.command);
+    const builtins = createBuiltinCommandHandlers(DEVTRACE_TOOL_NAME, DEVTRACE_VERSION);
+    const handler = handlers[args.command] ?? builtins[args.command];
     return await handler({
       args,
       config: loaded.config,
       colorLevel,
       logger,
-      io
+      io,
+      ...(io.signal !== undefined ? { signal: io.signal } : {})
     });
   } catch (error: unknown) {
     const exitCode = resolveExitCode(error);
@@ -244,7 +145,7 @@ export async function runCli(
       : error instanceof Error
         ? error.message
         : "Unexpected error during CLI execution.";
-    const safeMessage = sanitizeTerminalText(redactSecrets(rawMessage));
+    const safeMessage = redactSecrets(sanitizeTerminalText(rawMessage));
     if (initialColorLevel === "none") {
       fallbackLogger.error(safeMessage);
     } else {
