@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "include": ["src/**/*.{js,jsx,ts,tsx}"],
+  "exclude": ["node_modules/**", "dist/**", "coverage/**"],
+  "maxFileSizeBytes": 1048576,
+  "analysis": {
+    "languages": ["javascript", "typescript"],
+    "relationshipDepth": 2
+  },
+  "report": {
+    "format": "terminal"
+  }
+}
