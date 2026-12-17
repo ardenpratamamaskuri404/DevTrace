@@ -9,7 +9,7 @@ import {
 } from "./theme.js";
 
 function clean(text: string): string {
-  return sanitizeSingleLineText(redactSecrets(text));
+  return redactSecrets(sanitizeSingleLineText(text));
 }
 
 /**
