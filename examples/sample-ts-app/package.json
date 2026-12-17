@@ -1,0 +1,7 @@
+{
+  "name": "sample-ts-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Example TypeScript application for DevTrace static impact analysis."
+}
