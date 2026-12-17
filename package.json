@@ -1,9 +1,22 @@
 {
-  "name": "devtrace",
-  "version": "0.1.0",
+  "name": "@ardenpratamamaskuri404/devtrace",
+  "version": "1.0.0",
   "description": "Local-first CLI to inspect Git changes, trace static JS/TS module impact, and generate deterministic Markdown/JSON review reports.",
+  "author": "Arden Pratama Maskuri",
   "license": "MIT",
   "type": "module",
+  "keywords": [
+    "cli",
+    "git",
+    "static-analysis",
+    "impact-analysis",
+    "typescript",
+    "javascript",
+    "code-review",
+    "offline",
+    "security",
+    "devtrace"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/ardenpratamamaskuri404/DevTrace.git"
@@ -11,6 +24,9 @@
   "homepage": "https://github.com/ardenpratamamaskuri404/DevTrace#readme",
   "bugs": {
     "url": "https://github.com/ardenpratamamaskuri404/DevTrace/issues"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   },
   "engines": {
     "node": ">=20.0.0"
@@ -21,7 +37,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
