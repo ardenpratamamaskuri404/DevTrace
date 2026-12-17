@@ -1,6 +1,7 @@
 import path from "node:path";
 import {
   EXIT_CODES,
+  InterruptedError,
   isDevTraceError,
   resolveExitCode,
   type ExitCode
@@ -94,6 +95,9 @@ export async function runCli(
   });
 
   try {
+    if (io.signal?.aborted === true) {
+      throw new InterruptedError("Operation interrupted by user.");
+    }
     const args = parseCliArgs(argv);
     const colorLevel = detectColorLevel({
       noColorFlag: args.global.noColor,
