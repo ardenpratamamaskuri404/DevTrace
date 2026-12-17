@@ -1,5 +1,5 @@
 import path from "node:path";
-import { analyzeProject } from "../../application/index.js";
+import { analyzeProject, compareChanges } from "../../application/index.js";
 import {
   EXIT_CODES,
   isDevTraceError,
@@ -82,16 +82,10 @@ function shouldSuppressBanner(args: ParsedCommandArgs, config: DevTraceConfig): 
   );
 }
 
-async function runAnalyzeCommand(context: CommandExecutionContext): Promise<ExitCode> {
-  const result = await analyzeProject({
-    targetPath: context.args.targetPath,
-    config: context.config,
-    toolName: DEVTRACE_TOOL_NAME,
-    toolVersion: DEVTRACE_VERSION,
-    mode: "working-tree",
-    ...(context.args.base !== undefined ? { baseRef: context.args.base } : {})
-  });
-
+function emitAnalysisAndResolveExit(
+  result: Awaited<ReturnType<typeof analyzeProject>>,
+  context: CommandExecutionContext
+): ExitCode {
   const effectiveFormat = context.args.format ?? context.config.report.format;
   if (effectiveFormat === "json") {
     context.io.writeStdout(`${JSON.stringify(result, null, 2)}\n`);
@@ -114,9 +108,40 @@ async function runAnalyzeCommand(context: CommandExecutionContext): Promise<Exit
   return EXIT_CODES.SUCCESS;
 }
 
+async function runAnalyzeCommand(context: CommandExecutionContext): Promise<ExitCode> {
+  const result = await analyzeProject({
+    targetPath: context.args.targetPath,
+    config: context.config,
+    toolName: DEVTRACE_TOOL_NAME,
+    toolVersion: DEVTRACE_VERSION,
+    mode: "working-tree",
+    ...(context.args.base !== undefined ? { baseRef: context.args.base } : {})
+  });
+
+  return emitAnalysisAndResolveExit(result, context);
+}
+
+async function runCompareCommand(context: CommandExecutionContext): Promise<ExitCode> {
+  const result = await compareChanges({
+    targetPath: context.args.targetPath,
+    config: context.config,
+    toolName: DEVTRACE_TOOL_NAME,
+    toolVersion: DEVTRACE_VERSION,
+    ...(context.args.base !== undefined ? { baseRef: context.args.base } : {}),
+    ...(context.args.target !== undefined ? { targetRef: context.args.target } : {}),
+    workingTree: context.args.workingTree,
+    staged: context.args.staged
+  });
+
+  return emitAnalysisAndResolveExit(result, context);
+}
+
 function createDefaultHandler(command: CliCommandName): CommandHandler {
   if (command === "analyze") {
     return runAnalyzeCommand;
+  }
+  if (command === "compare") {
+    return runCompareCommand;
   }
   return createPlaceholderHandler(command);
 }
