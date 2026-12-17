@@ -172,6 +172,11 @@ export async function collectRepositoryChanges(
   if (options.mode === "staged") {
     const baseRef = options.baseRef ?? "HEAD";
     if (!headExists) {
+      if (options.baseRef !== undefined || options.requireGit === true) {
+        throw new RepositoryError(
+          `Git reference "${baseRef}" cannot be resolved in a repository without commits.`
+        );
+      }
       const statusBuf = await getStatusPorcelainZ(repoQueryOpts);
       const stagedOnly = parsePorcelainStatusZ(statusBuf).filter(
         (entry) => entry.changeSource === "staged"
@@ -208,9 +213,10 @@ export async function collectRepositoryChanges(
 
   // Working-tree mode
   if (!headExists) {
-    if (options.baseRef !== undefined) {
+    if (options.baseRef !== undefined || options.requireGit === true) {
+      const requestedRef = options.baseRef ?? "HEAD";
       throw new RepositoryError(
-        `Git reference "${options.baseRef}" cannot be resolved in a repository without commits.`
+        `Git reference "${requestedRef}" cannot be resolved in a repository without commits.`
       );
     }
     const statusBuf = await getStatusPorcelainZ(repoQueryOpts);
