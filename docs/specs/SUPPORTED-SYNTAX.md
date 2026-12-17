@@ -2,7 +2,7 @@
 
 This specification documents the exact JavaScript and TypeScript syntax supported by DevTrace's `typescript-javascript` static analyzer (`v1.0.0`), how module specifiers are resolved, and which constructs are intentionally not evaluated.
 
-DevTrace is **syntax-only, offline, and read-only**: it uses TypeScript's `ts.createSourceFile` with bounded AST traversal (max depth `128`, max visited nodes `25,000` per file) and never runs type-checking programs, bundlers, or user code.
+DevTrace is **syntax-only, offline, and read-only**: it uses TypeScript's `ts.createSourceFile` with bounded AST traversal (max depth `64`, max visited nodes `25,000` per file) and never runs type-checking programs, bundlers, or user code.
 
 ## 1. Supported file extensions
 

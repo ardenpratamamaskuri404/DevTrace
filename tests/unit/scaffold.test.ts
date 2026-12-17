@@ -9,7 +9,7 @@ import {
 void describe("CLI entrypoint metadata", () => {
   void it("exports tool identity metadata", () => {
     assert.equal(DEVTRACE_TOOL_NAME, "DevTrace");
-    assert.equal(DEVTRACE_VERSION, "0.1.0");
+    assert.equal(DEVTRACE_VERSION, "1.0.0");
   });
 
   void it("prints version and returns exit code 0 for --version", async () => {
@@ -25,7 +25,7 @@ void describe("CLI entrypoint metadata", () => {
       isTty: false
     });
     assert.equal(code, 0);
-    assert.equal(stdout.trim(), "DevTrace 0.1.0");
+    assert.equal(stdout.trim(), "DevTrace 1.0.0");
     assert.equal(stderr, "");
   });
 });

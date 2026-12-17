@@ -8,7 +8,7 @@ import {
 } from "./ast-extractors.js";
 
 export const JS_TS_ANALYZER_ID = "typescript-javascript";
-export const JS_TS_ANALYZER_VERSION = "0.1.0";
+export const JS_TS_ANALYZER_VERSION = "1.0.0";
 
 export const DEFAULT_MAX_AST_NODES = 25_000;
 export const DEFAULT_MAX_AST_DEPTH = 64;
