@@ -9,7 +9,7 @@ const DANGEROUS_SCHEME_RE = /^(javascript|data|vbscript):/i;
  * and redacting secrets.
  */
 export function escapeMarkdownText(input: string): string {
-  const cleaned = stripControlAndAnsi(redactSecrets(input), false);
+  const cleaned = redactSecrets(stripControlAndAnsi(input, false));
   return cleaned.replace(MARKDOWN_SPECIAL_RE, (ch) => `\\${ch}`);
 }
 
@@ -17,7 +17,7 @@ export function escapeMarkdownText(input: string): string {
  * Wraps untrusted inline code (such as file paths or symbols) in a safe Markdown code span.
  */
 export function escapeMarkdownCodeSpan(input: string): string {
-  const cleaned = stripControlAndAnsi(redactSecrets(input), false);
+  const cleaned = redactSecrets(stripControlAndAnsi(input, false));
   let maxBackticks = 0;
   let current = 0;
 
