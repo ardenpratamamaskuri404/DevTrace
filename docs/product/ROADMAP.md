@@ -30,7 +30,7 @@ Every milestone should be developed on a dedicated branch, committed atomically 
 
 *Goal: Read repositories safely, collect Git changes without injection/hook risk, parse JS/TS statically, and evaluate core rules.*
 
-- [ ] **PR 2.1 — Path containment & Windows safety:** Implement canonical root resolution (`realpath`), `lstat` symlink/junction checks, POSIX path normalization, and Windows reserved device-name guards.
+- [x] **PR 2.1 — Path containment & Windows safety:** Implement canonical root resolution (`realpath`), `lstat` symlink/junction checks, POSIX path normalization, and Windows reserved device-name guards.
 - [ ] **PR 2.2 — File scanner & hard secret denylist:** Implement bounded directory walker with default excludes, hard secret-file read blocklist (`.env*`, keys, certs, credentials), binary detection, and aggregate scan caps (file count, depth, bytes).
 - [ ] **PR 2.3 — Safe Git adapter:** Implement `spawn`/`execFile` Git wrapper (`shell: false`, ref validation, `--`, `--no-ext-diff`, `--no-textconv`, `-c core.fsmonitor=false`, NUL-delimited `-z` parsing, timeouts, `Ctrl+C` process termination).
 - [ ] **PR 2.4 — ChangeSet normalization:** Map Git working-tree, staged, untracked, renamed, copied, and deleted statuses into normalized `ChangedFile` entries; handle non-Git directories gracefully.
