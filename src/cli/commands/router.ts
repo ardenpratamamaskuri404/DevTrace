@@ -28,7 +28,7 @@ import {
 } from "./parse-args.js";
 
 export const DEVTRACE_TOOL_NAME = "DevTrace";
-export const DEVTRACE_VERSION = "0.1.0";
+export const DEVTRACE_VERSION = "1.0.0";
 
 export interface CliRuntimeIo {
   readonly writeStdout: (chunk: string) => void;
