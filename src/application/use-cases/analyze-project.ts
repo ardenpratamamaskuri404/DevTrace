@@ -47,20 +47,22 @@ export interface AnalyzeProjectInput {
   readonly signal?: AbortSignal;
 }
 
+function cleanText(text: string): string {
+  return redactSecrets(sanitizeSingleLineText(text));
+}
+
 function sanitizeFinding(finding: Finding): Finding {
   return {
     ...finding,
-    title: sanitizeSingleLineText(redactSecrets(finding.title)),
-    description: sanitizeSingleLineText(redactSecrets(finding.description)),
-    recommendation: sanitizeSingleLineText(redactSecrets(finding.recommendation)),
+    title: cleanText(finding.title),
+    description: cleanText(finding.description),
+    recommendation: cleanText(finding.recommendation),
     paths: finding.paths.map((p) => sanitizeSingleLineText(p)),
     evidence: finding.evidence.map((ev) => ({
       ...ev,
       path: sanitizeSingleLineText(ev.path),
-      ...(ev.symbol !== undefined
-        ? { symbol: sanitizeSingleLineText(redactSecrets(ev.symbol)) }
-        : {}),
-      detail: sanitizeSingleLineText(redactSecrets(ev.detail))
+      ...(ev.symbol !== undefined ? { symbol: cleanText(ev.symbol) } : {}),
+      detail: cleanText(ev.detail)
     })),
     limitations: finding.limitations.map((l) => sanitizeSingleLineText(l))
   };
@@ -171,7 +173,7 @@ export async function analyzeProject(input: AnalyzeProjectInput): Promise<Analys
   }
 
   const changes = sortChanges(collected.changes);
-  const cleanWarnings = [...new Set(warnings.map((w) => sanitizeSingleLineText(redactSecrets(w))))].sort(
+  const cleanWarnings = [...new Set(warnings.map((w) => cleanText(w)))].sort(
     compareCodeUnits
   );
 

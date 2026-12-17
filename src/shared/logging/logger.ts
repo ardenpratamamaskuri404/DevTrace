@@ -14,7 +14,7 @@ export interface SafeLogger {
 }
 
 function formatSafeLine(prefix: string, message: string): string {
-  const sanitized = sanitizeTerminalText(redactSecrets(message));
+  const sanitized = redactSecrets(sanitizeTerminalText(message));
   return `${prefix}${sanitized}\n`;
 }
 

@@ -23,7 +23,28 @@ function isExecutedDirectly(): boolean {
 }
 
 if (isExecutedDirectly()) {
-  void runCli(process.argv.slice(2)).then((exitCode) => {
-    process.exitCode = exitCode;
-  });
+  const controller = new AbortController();
+  const handleSignal = (): void => {
+    controller.abort();
+  };
+
+  process.once("SIGINT", handleSignal);
+  process.once("SIGTERM", handleSignal);
+
+  void runCli(process.argv.slice(2), {
+    writeStdout: (chunk: string) => {
+      process.stdout.write(chunk);
+    },
+    writeStderr: (chunk: string) => {
+      process.stderr.write(chunk);
+    },
+    signal: controller.signal
+  })
+    .then((exitCode) => {
+      process.exitCode = exitCode;
+    })
+    .finally(() => {
+      process.off("SIGINT", handleSignal);
+      process.off("SIGTERM", handleSignal);
+    });
 }
