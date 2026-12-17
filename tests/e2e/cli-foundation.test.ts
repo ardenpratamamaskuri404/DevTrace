@@ -35,7 +35,7 @@ void describe("CLI Phase 1 end-to-end behavior", () => {
     const res = await runCliProcess(["--help"]);
     assert.equal(res.exitCode, EXIT_CODES.SUCCESS);
     assert.equal(res.stdout.includes("\x1b["), false);
-    assert.match(res.stdout, /DevTrace v0\.1\.0/);
+    assert.match(res.stdout, /DevTrace v1\.0\.0/);
     assert.match(res.stdout, /Understand Changes\. Predict Impact\./);
     assert.match(res.stdout, /analyze/);
     assert.match(res.stdout, /compare/);
