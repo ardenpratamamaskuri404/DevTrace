@@ -35,7 +35,7 @@ Every milestone should be developed on a dedicated branch, committed atomically 
 - [x] **PR 2.3 — Safe Git adapter:** Implement `spawn`/`execFile` Git wrapper (`shell: false`, ref validation, `--`, `--no-ext-diff`, `--no-textconv`, `-c core.fsmonitor=false`, NUL-delimited `-z` parsing, timeouts, `Ctrl+C` process termination).
 - [x] **PR 2.4 — ChangeSet normalization:** Map Git working-tree, staged, untracked, renamed, copied, and deleted statuses into normalized `ChangedFile` entries; handle non-Git directories gracefully.
 - [x] **PR 2.5 — Bounded JS/TS static parser:** Extract static `import`, `export ... from`, and top-level exported declarations using the TypeScript compiler API with AST depth/node budgets and non-fatal syntax warnings.
-- [ ] **PR 2.6 — Conservative module resolver & reverse index:** Resolve relative imports against normalized project-root paths, track unresolved/package specifiers, and build direct reverse-importer edges (`depth = 1`).
+- [x] **PR 2.6 — Conservative module resolver & reverse index:** Resolve relative imports against normalized project-root paths, track unresolved/package specifiers, and build direct reverse-importer edges (`depth = 1`).
 - [ ] **PR 2.7 — MVP rule engine:** Implement deterministic pure rules (`CHANGE-001`, `IMPACT-001`, `CONFIG-001`, `API-001`, `DOCS-001`) with strict evidence requirements and limitation annotations.
 
 *Phase 2 exit criteria:* `devtrace analyze .` works on both Git and non-Git JS/TS fixtures; safety tests prove zero shell execution, zero `.env` reads, and clean handling of symlinks and malformed syntax.
