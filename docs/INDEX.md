@@ -27,6 +27,7 @@ Dokumentasi DevTrace disusun berdasarkan folder topik agar mudah dinavigasi oleh
 |---|---|
 | [CLI Specification](specs/CLI-SPECIFICATION.md) | Perintah `analyze`, `compare`, `report`, opsi, exit codes, precedence & keamanan config |
 | [Report Format](specs/REPORT-FORMAT.md) | Kontrak JSON (`schemaVersion: "1.0"`), skema finding, sanitasi, dan section Markdown |
+| [Supported Syntax & Limitations](specs/SUPPORTED-SYNTAX.md) | Matriks sintaks impor/ekspor JS/TS yang didukung, aturan resolusi modul, dan batasan statis |
 
 ## `docs/security/` — Keamanan & Privasi (Prioritas No. 1)
 | Document | Purpose |
