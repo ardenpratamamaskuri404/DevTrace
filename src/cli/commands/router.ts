@@ -1,7 +1,9 @@
 import path from "node:path";
+import { analyzeProject } from "../../application/index.js";
 import {
   EXIT_CODES,
   isDevTraceError,
+  meetsSeverityThreshold,
   resolveExitCode,
   type ExitCode
 } from "../../domain/index.js";
@@ -13,6 +15,7 @@ import {
 import { createSafeLogger, type SafeLogger } from "../../shared/logging/index.js";
 import { redactSecrets, sanitizeTerminalText } from "../../shared/security/index.js";
 import { renderBrandBanner } from "../formatters/banner.js";
+import { renderTerminalAnalysis } from "../formatters/terminal-report.js";
 import {
   BRAND_PALETTE,
   detectColorLevel,
@@ -79,6 +82,44 @@ function shouldSuppressBanner(args: ParsedCommandArgs, config: DevTraceConfig): 
   );
 }
 
+async function runAnalyzeCommand(context: CommandExecutionContext): Promise<ExitCode> {
+  const result = await analyzeProject({
+    targetPath: context.args.targetPath,
+    config: context.config,
+    toolName: DEVTRACE_TOOL_NAME,
+    toolVersion: DEVTRACE_VERSION,
+    mode: "working-tree",
+    ...(context.args.base !== undefined ? { baseRef: context.args.base } : {})
+  });
+
+  const effectiveFormat = context.args.format ?? context.config.report.format;
+  if (effectiveFormat === "json") {
+    context.io.writeStdout(`${JSON.stringify(result, null, 2)}\n`);
+  } else {
+    context.io.writeStdout(
+      `${renderTerminalAnalysis(result, {
+        colorLevel: context.colorLevel,
+        quiet: context.args.global.quiet
+      })}\n`
+    );
+  }
+
+  if (
+    context.args.failOn !== undefined &&
+    result.findings.some((f) => meetsSeverityThreshold(f.severity, context.args.failOn ?? "high"))
+  ) {
+    return EXIT_CODES.THRESHOLD_MET;
+  }
+
+  return EXIT_CODES.SUCCESS;
+}
+
+function createDefaultHandler(command: CliCommandName): CommandHandler {
+  if (command === "analyze") {
+    return runAnalyzeCommand;
+  }
+  return createPlaceholderHandler(command);
+}
 function createPlaceholderHandler(command: CliCommandName): CommandHandler {
   return (context: CommandExecutionContext): Promise<ExitCode> => {
     const effectiveFormat = context.args.format ?? context.config.report.format;
@@ -162,7 +203,7 @@ export async function runCli(
       logger.debug(`Loaded configuration from: ${loaded.loadedFiles.join(", ")}`);
     }
 
-    const handler = handlers[args.command] ?? createPlaceholderHandler(args.command);
+    const handler = handlers[args.command] ?? createDefaultHandler(args.command);
     return await handler({
       args,
       config: loaded.config,

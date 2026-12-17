@@ -69,8 +69,14 @@ void describe("CLI Phase 1 end-to-end behavior", () => {
       const res = await runCliProcess(["analyze", tempDir, "--json"]);
       assert.equal(res.exitCode, EXIT_CODES.SUCCESS);
       assert.equal(res.stdout.includes("\x1b["), false);
-      const parsed = JSON.parse(res.stdout) as { command?: string };
-      assert.equal(parsed.command, "analyze");
+      const parsed = JSON.parse(res.stdout) as {
+        schemaVersion?: string;
+        tool?: { name?: string };
+        scope?: { kind?: string };
+      };
+      assert.equal(parsed.schemaVersion, "1.0");
+      assert.equal(parsed.tool?.name, "DevTrace");
+      assert.equal(parsed.scope?.kind, "snapshot");
     } finally {
       await rm(tempDir, { recursive: true, force: true });
     }
