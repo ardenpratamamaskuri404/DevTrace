@@ -12,6 +12,7 @@ import {
   type CliConfigOverrides,
   type DevTraceConfig
 } from "../../shared/config/index.js";
+import { serializeAnalysisResultJson } from "../../infrastructure/reporters/index.js";
 import { createSafeLogger, type SafeLogger } from "../../shared/logging/index.js";
 import { redactSecrets, sanitizeTerminalText } from "../../shared/security/index.js";
 import { renderBrandBanner } from "../formatters/banner.js";
@@ -88,7 +89,7 @@ function emitAnalysisAndResolveExit(
 ): ExitCode {
   const effectiveFormat = context.args.format ?? context.config.report.format;
   if (effectiveFormat === "json") {
-    context.io.writeStdout(`${JSON.stringify(result, null, 2)}\n`);
+    context.io.writeStdout(serializeAnalysisResultJson(result));
   } else {
     context.io.writeStdout(
       `${renderTerminalAnalysis(result, {

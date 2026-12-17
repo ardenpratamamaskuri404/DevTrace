@@ -45,7 +45,7 @@ Every milestone should be developed on a dedicated branch, committed atomically 
 *Goal: Complete `compare` and `report`, lock down JSON/Markdown contracts, and verify full security and determinism.*
 
 - [x] **PR 3.1 — `compare` use case:** Support `--base`, `--target`, `--working-tree`, `--staged`, mutual-exclusivity checks, and explicit default (`HEAD` vs working tree).
-- [ ] **PR 3.2 — Deterministic JSON serializer & `--input` validator:** Output `schemaVersion: "1.0"` with canonical lexicographical sorting; validate `--input` size, depth, version, and keys.
+- [x] **PR 3.2 — Deterministic JSON serializer & `--input` validator:** Output `schemaVersion: "1.0"` with canonical lexicographical sorting; validate `--input` size, depth, version, and keys.
 - [ ] **PR 3.3 — Sanitized Markdown reporter & safe file writer:** Render the 10-section Markdown report with ANSI/HTML escaping, atomic `--output` writes, symlink/dir-`.git/` rejection, and `--force` guard.
 - [ ] **PR 3.4 — Threshold exit codes & E2E CLI suite:** Implement `--fail-on <low|medium|high>` (exit code `1`), full CLI integration tests, determinism snapshots, and security attack-fixture tests.
 
